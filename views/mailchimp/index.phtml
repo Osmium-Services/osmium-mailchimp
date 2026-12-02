@@ -1,0 +1,81 @@
+<div class="d-flex justify-content-between align-items-center py-3 mb-4">
+    <h4 class="mb-0">
+        <img src="/assets/services/mailchimp/logo.png" alt="" width="28" height="28" class="me-2 align-text-bottom">Mailchimp Settings
+    </h4>
+    <button type="submit" form="settings-form" class="btn btn-primary">
+        <i class="bx bx-save me-1"></i> Save Settings
+    </button>
+</div>
+
+<?php if ($admin['settingsSaved']): ?>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        Settings saved successfully!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<?php endif; ?>
+
+<?php if ($admin['settingsError'] ?? false): ?>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <?= \htmlspecialchars($admin['settingsError'] ?? '') ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<?php endif; ?>
+
+<form method="POST" action="<?= $admin['basePath'] ?>settings/mailchimp/" id="settings-form">
+    <input type="hidden" name="token" value="<?= $template['formToken'] ?? '' ?>">
+    <div class="row justify-content-center">
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bx bx-envelope me-2"></i>Mailchimp</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="api_key" class="form-label fw-semibold">API Key</label>
+                        <input type="password" class="form-control" id="api_key" name="api_key" autocomplete="off"
+                            placeholder="<?= !empty($admin['config']['mailchimp']['apiKey'] ?? '') ? 'Saved - leave blank to keep' : 'Not set' ?>">
+                        <div class="form-text">Made in Mailchimp under Profile &rsaquo; Extras &rsaquo; API keys. Check its expiry date there: new keys expire.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="audience_id" class="form-label fw-semibold">Audience ID</label>
+                        <input type="text" class="form-control" id="audience_id" name="audience_id"
+                            value="<?= \htmlspecialchars((string) ($admin['config']['mailchimp']['audienceId'] ?? '')) ?>">
+                        <div class="form-text">Found in Mailchimp under the audience's settings.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bx bx-news me-2"></i>Newsletter signup</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="newsletter_enabled" name="newsletter_enabled" value="1"
+                            <?= !empty($admin['config']['mailchimp']['newsletterEnabled']) ? 'checked' : '' ?>>
+                        <label class="form-check-label fw-semibold" for="newsletter_enabled">Take newsletter signups</label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="double_opt_in" name="double_opt_in" value="1"
+                            <?= !empty($admin['config']['mailchimp']['doubleOptIn']) ? 'checked' : '' ?>>
+                        <label class="form-check-label fw-semibold" for="double_opt_in">Double opt-in</label>
+                        <div class="form-text">Mailchimp emails a confirmation link; the visitor is subscribed once they click it.</div>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="require_consent" name="require_consent" value="1"
+                            <?= !empty($admin['config']['mailchimp']['requireConsent']) ? 'checked' : '' ?>>
+                        <label class="form-check-label fw-semibold" for="require_consent">Require consent</label>
+                        <div class="form-text">Refuse a signup unless the form sends its consent box. Switch off only if the site's form has no box.</div>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="bot_check" name="bot_check" value="1"
+                            <?= !empty($admin['config']['mailchimp']['botCheck']) ? 'checked' : '' ?>>
+                        <label class="form-check-label fw-semibold" for="bot_check">Use bot protection</label>
+                        <div class="form-text">Checks signups with the site's bot protection, if any. Switch off only if the signup form shows no check.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
