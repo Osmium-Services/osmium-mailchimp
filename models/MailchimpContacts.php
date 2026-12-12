@@ -80,14 +80,16 @@ class MailchimpContacts
         $json = \json_encode($payload);
 
         $ch = \curl_init($url);
-        \curl_setopt_array($ch, [
+        /** @var array<int, mixed> $options */
+        $options = [
             CURLOPT_CUSTOMREQUEST => 'PUT',
             CURLOPT_POSTFIELDS => $json,
             CURLOPT_USERPWD => 'osmium:' . $config->apiKey,
             CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'],
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 15,
-        ]);
+        ];
+        \curl_setopt_array($ch, $options);
         $response = (string) \curl_exec($ch);
         $curlError = \curl_error($ch);
         $httpCode = \curl_getinfo($ch, CURLINFO_HTTP_CODE);

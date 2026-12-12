@@ -9,9 +9,11 @@ namespace Osmium\Services\Mailchimp\Models;
  */
 class MailchimpConfig
 {
+    /** @var \stdClass|null */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/mailchimp.json.php';
 
+    /** @return \stdClass */
     public static function get(): object
     {
         $configLoaded = self::$config !== null;
