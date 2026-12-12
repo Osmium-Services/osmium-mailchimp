@@ -16,8 +16,9 @@ class MailchimpConfig
     /** @return \stdClass */
     public static function get(): object
     {
-        $configLoaded = self::$config !== null;
-        if ($configLoaded) return self::$config;
+        $cachedConfig = self::$config;
+        $configLoaded = $cachedConfig !== null;
+        if ($configLoaded) return $cachedConfig;
 
         $defaults = self::defaults();
         $stored = self::stored();
