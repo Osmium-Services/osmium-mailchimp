@@ -25,6 +25,8 @@ class MailchimpContacts
 
     /**
      * The request body. status_if_new only applies to a new contact, so an existing one keeps its status.
+     *
+     * @return array{email_address: string, status_if_new: string, merge_fields?: array{FNAME: string}}
      */
     public static function payload(string $email, string $name, bool $doubleOptIn): array
     {
@@ -68,6 +70,7 @@ class MailchimpContacts
 
     /**
      * @return string The contact's status after the call
+     * @param array{email_address: string, status_if_new: string, merge_fields?: array{FNAME: string}} $payload
      */
     private static function put(string $email, array $payload): string
     {

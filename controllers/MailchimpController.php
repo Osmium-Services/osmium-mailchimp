@@ -53,6 +53,7 @@ class MailchimpController extends AdminController
         $this->redirect('settings/mailchimp/');
     }
 
+    /** @return array{apiKey: string, newsletterEnabled: bool, audienceId: string, doubleOptIn: bool, requireConsent: bool, botCheck: bool} */
     private function postedConfig(): array
     {
         $postedApiKey = \trim($_POST['api_key'] ?? '');
@@ -68,6 +69,7 @@ class MailchimpController extends AdminController
         ];
     }
 
+    /** @param array{apiKey: string, newsletterEnabled: bool, audienceId: string, doubleOptIn: bool, requireConsent: bool, botCheck: bool} $config */
     private function saveConfig(array $config): void
     {
         $configExists = \file_exists(self::CONFIG_FILE_PATH);

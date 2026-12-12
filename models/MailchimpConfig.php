@@ -51,6 +51,7 @@ class MailchimpConfig
         return $found ? $matches[1] : '';
     }
 
+    /** @return array<string, mixed> */
     private static function stored(): array
     {
         $exists = \file_exists(self::$configPath);
@@ -67,6 +68,7 @@ class MailchimpConfig
         return $decoded['mailchimp'] ?? [];
     }
 
+    /** @return array{apiKey: string, newsletterEnabled: bool, audienceId: string, doubleOptIn: bool, requireConsent: bool, botCheck: bool} */
     private static function defaults(): array
     {
         return [
